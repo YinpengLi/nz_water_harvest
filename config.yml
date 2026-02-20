@@ -1,0 +1,35 @@
+project:
+  name: NZ Water Harvest
+  version: 0.1
+
+crawl: 
+  allowed_domains:
+    - environment.govt.nz
+    - stats.govt.nz
+    - lawa.org.nzdata.linz.govt.nz
+    - data.govt.nz
+  respect_robots_txt: true
+  crawl_depth: 2
+
+filters: 
+  allowed_file_types:
+      - pdf
+      - csv
+      - zip
+      - xlsx
+      - geojson
+      - gpkg
+  max_file_size_mb: 500
+
+network:
+  request_timeout_seconds: 120
+  retries: 3
+  user_agent: NZWaterHarvest/0.1 (ClimSystems NZ TNFD project; contact=research@climsystems.com)
+  rate_limit: 2 #if crawling sitemaps or large portals e.g environment.govt.nz or stats.govt.nz or regional council sites, use 3-5
+  max_concurrent_requests : 2
+  backoff_factor: 2
+  
+
+safety:
+  stop_if_licence_unknown_ratio_above: 0.3
+  stop_if_fail_rate_above: 0.4
